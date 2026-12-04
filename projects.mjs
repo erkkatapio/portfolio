@@ -1,6 +1,6 @@
 "use strict";
 
-const projects = [
+export const projects = [
   {
     id: "energiatodistusautomaatio", title: "Piirustuksesta laskennan lähtötiedoksi",
     context: "Etod · käytössä omassa asiakastyössä", groups: ["automaatio"],
@@ -15,9 +15,9 @@ const projects = [
     context: "Aittaja · julkaistu palvelu", groups: ["automaatio", "palvelut"],
     summary: "Puheagentti hakee vastauksia yrityksen hyväksymästä tietopankista.",
     problem: "Puhelinpalvelun pitää ymmärtää asia keskustelusta ja vastata yrityksen omilla tiedoilla.",
-    role: "Olen Aittajan perustaja ja vastaan puhepalvelun tuotekortista. Määrittelin käyttötapauksia ja varmistin ääniyhteyden koesoitolla.",
-    result: "Tiimin julkaisemassa palvelussa puhekanava ja tietopankkia käyttävä tausta-agentti toimivat yhdessä. Julkaisukokeessa selainpuhelu vaihtoi kieltä soittajan vahvistuksen jälkeen.",
-    links: [["Aittajan puhepalvelu", "https://aittaja.fi/puhelindemo"]]
+    role: "Olen Aittajan perustajaosakas. Määrittelin palvelun käyttötapauksia ja kuvasin, mitä palveluun kuuluu. Varmistin ääniyhteyden koesoitolla.",
+    result: "Tiimin julkaisemassa palvelussa puhekanava ja tietopankkia käyttävä tausta-agentti toimivat yhdessä. Julkaisukokeessa selainpuhelu vaihtoi kieltä soittajan vahvistuksen jälkeen. Julkinen demosivu avautuu suoraan. Puhelun käynnistäminen vaatii demotunnuksen ja salasanan.",
+    links: [["Avaa puhelindemon aloitussivu", "https://aittaja.fi/puhelindemo"]]
   },
   {
     id: "wayless", title: "WayLess",

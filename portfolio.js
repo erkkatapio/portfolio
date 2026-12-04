@@ -1,137 +1,58 @@
 "use strict";
 
-const workflows = {
-  puhe: {
-    project: "puhepalvelu",
-    input: "Soittaja kertoo asiansa omin sanoin.",
-    approach: "Puheagentti hakee vastauksen hyväksytystä tietopankista.",
-    proof: "Selainpuhelu vaihtoi kieltä soittajan vahvistuksen jälkeen."
-  },
-  asiakirjat: {
-    project: "energiatodistusautomaatio",
-    input: "Laskennan tarvitsemat lähtötiedot ovat useassa rakennuspiirustuksessa.",
-    approach: "Tekoälyn poimima arvo sidotaan piirustukseen, raakamittaan ja käytettyyn kaavaan.",
-    proof: "Käytän ketjua asiakastyössä. Tarkistan laskennan ennen todistuksen laatimista."
-  },
-  tyovuorot: {
-    project: "vuorova",
-    input: "Viikon vuorotarve, henkilöstö ja poissaolot.",
-    approach: "Optimointimalli laskee viikkolistan, jota voi korjata poissaolon tullessa.",
-    proof: "Suurimmassa pilvitestissä täytettiin 250 vuoroa 80 kuvitteelliselle työntekijälle."
+const entries = [...document.querySelectorAll(".project-index li")];
+function followLegacyLink() {
+  const legacyCase = entries.find((project) => location.hash === "#tyo-" + project.dataset.projectId);
+  if (legacyCase) location.replace(legacyCase.querySelector("a").href);
+}
+window.addEventListener("hashchange", followLegacyLink);
+followLegacyLink();
+
+const filters = document.querySelector(".filters");
+const results = document.querySelector("#result-count");
+
+filters.hidden = false;
+filters.addEventListener("click", (event) => {
+  const selected = event.target.closest("[data-filter]");
+  if (!selected) return;
+
+  const group = selected.dataset.filter;
+  let visible = 0;
+  for (const entry of entries) {
+    entry.hidden = group !== "kaikki" && !entry.dataset.groups.split(" ").includes(group);
+    if (!entry.hidden) visible += 1;
   }
-};
-
-const projectList = document.querySelector("#project-list");
-const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
-const workflowButtons = Array.from(document.querySelectorAll("[data-workflow]"));
-const workflowCase = document.querySelector(".workflow-case");
-const dialog = document.querySelector("#case-dialog");
-const notes = document.querySelector("#case-notes");
-const links = document.querySelector("#case-links");
-let openTrigger = null;
-
-function element(tag, content, className) {
-  const node = document.createElement(tag);
-  node.textContent = content;
-  if (className) node.className = className;
-  return node;
-}
-
-for (const project of projects) {
-  const tile = element("article", "", "project");
-  const title = element("h3", "");
-  title.id = project.id;
-  tile.setAttribute("aria-labelledby", title.id);
-
-  const button = element("button", project.title, "project-title");
-  button.type = "button";
-  button.dataset.open = project.id;
-  button.setAttribute("aria-haspopup", "dialog");
-  title.append(button);
-  tile.append(
-    title,
-    element("p", project.summary, "desc"),
-    element("p", project.context, "project-context")
-  );
-  projectList.append(tile);
-}
-
-for (const filter of filterButtons) {
-  filter.addEventListener("click", () => {
-    const group = filter.dataset.filter;
-    let visible = 0;
-    for (const [index, tile] of Array.from(projectList.children).entries()) {
-      const project = projects[index];
-      tile.hidden = group !== "kaikki" && !project.groups.includes(group);
-      if (!tile.hidden) visible += 1;
-    }
-    for (const button of filterButtons) {
-      button.setAttribute("aria-pressed", String(button === filter));
-    }
-    document.querySelector("#result-count").textContent = visible + " työnäytettä näkyvissä";
-  });
-}
-
-for (const button of workflowButtons) {
-  button.addEventListener("click", () => {
-    const workflow = workflows[button.dataset.workflow];
-    for (const choice of workflowButtons) {
-      choice.setAttribute("aria-pressed", String(choice === button));
-    }
-    document.querySelector("#workflow-input").textContent = workflow.input;
-    document.querySelector("#workflow-approach").textContent = workflow.approach;
-    document.querySelector("#workflow-proof").textContent = workflow.proof;
-    workflowCase.dataset.open = workflow.project;
-  });
-}
-
-function showProject(project) {
-  document.querySelector("#case-title").textContent = project.title;
-  document.querySelector("#case-context").textContent = project.context;
-  document.querySelector("#case-intro").textContent = project.summary;
-
-  const detail = [
-    ["Lähtötilanne", project.problem],
-    ["Oma osuuteni", project.role],
-    ["Mikä toimii", project.result]
-  ].map(([label, text]) => {
-    const row = element("div", "");
-    row.append(element("dt", label), element("dd", text));
-    return row;
-  });
-  notes.replaceChildren(...detail);
-  links.replaceChildren(...(project.links ?? []).map(([label, url]) => {
-    const link = element("a", label);
-    link.href = url;
-    return link;
-  }));
-
-  if (!dialog.open) dialog.showModal();
-  dialog.querySelector(".close-case").focus();
-}
-
-for (const button of document.querySelectorAll("[data-open]")) {
-  button.addEventListener("click", () => {
-    const project = projects.find(({ id }) => id === button.dataset.open);
-    openTrigger = button;
-    history.replaceState(null, "", "#tyo-" + project.id);
-    showProject(project);
-  });
-}
-
-function followProjectHash() {
-  const project = projects.find(({ id }) => location.hash === "#tyo-" + id);
-  if (project) showProject(project);
-  else if (dialog.open) dialog.close();
-}
-
-dialog.addEventListener("close", () => {
-  if (location.hash.startsWith("#tyo-")) {
-    history.replaceState(null, "", "#tyonaytteet");
+  for (const button of filters.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button === selected));
   }
-  if (openTrigger) openTrigger.focus({ preventScroll: true });
-  openTrigger = null;
+  results.textContent = visible === 1 ? "1 työnäyte näkyvissä" : visible + " työnäytettä näkyvissä";
 });
 
-window.addEventListener("hashchange", followProjectHash);
-followProjectHash();
+const scenarios = {
+  same: {
+    width: "1 200 mm leveä",
+    decision: "Ehdotus laskentaan",
+    detail: "1,20 m × 1,50 m = 1,80 m². Lähteet ja kaava säilyvät arvon mukana."
+  },
+  different: {
+    width: "1 300 mm leveä",
+    decision: "Odottaa ihmisen tarkistusta",
+    detail: "Lähteissä on eri leveys. Arvo jää pois laskennasta, kunnes oikea mitta on selvitetty."
+  }
+};
+const traceControls = document.querySelector(".trace-controls");
+traceControls.hidden = false;
+traceControls.addEventListener("click", (event) => {
+  const selected = event.target.closest("[data-scenario]");
+  if (!selected || selected.getAttribute("aria-pressed") === "true") return;
+
+  for (const button of traceControls.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button === selected));
+  }
+  const state = selected.dataset.scenario;
+  const { width, decision, detail } = scenarios[state];
+  document.querySelector("#trace-width").textContent = width;
+  document.querySelector("#trace-decision").textContent = decision;
+  document.querySelector("#trace-detail").textContent = detail;
+  document.querySelector("#trace-result").classList.toggle("needs-review", state === "different");
+});
