@@ -16,7 +16,7 @@ export const projects = [
     summary: "Puheagentti hakee vastauksia yrityksen hyväksymästä tietopankista.",
     problem: "Puhelinpalvelun pitää ymmärtää asia keskustelusta ja vastata yrityksen omilla tiedoilla.",
     role: "Olen Aittajan perustajaosakas. Määrittelin palvelun käyttötapauksia ja kuvasin, mitä palveluun kuuluu. Varmistin ääniyhteyden koesoitolla.",
-    result: "Tiimin julkaisemassa palvelussa puhekanava ja tietopankkia käyttävä tausta-agentti toimivat yhdessä. Julkaisukokeessa selainpuhelu vaihtoi kieltä soittajan vahvistuksen jälkeen. Julkinen demosivu avautuu suoraan. Puhelun käynnistäminen vaatii demotunnuksen ja salasanan.",
+    result: "Tiimin julkaisemassa palvelussa puhekanava ja tietopankkia käyttävä tausta-agentti toimivat yhdessä. Julkaisukokeessa selainpuhelu vaihtoi kieltä soittajan vahvistuksen jälkeen. Puhelun käynnistäminen vaatii demotunnuksen ja salasanan.",
     links: [["Avaa puhelindemon aloitussivu", "https://aittaja.fi/puhelindemo"]]
   },
   {
