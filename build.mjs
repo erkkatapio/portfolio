@@ -21,7 +21,7 @@ function render(template, values) {
   return template.replace(/{{([a-z-]+)}}/g, (_, key) => {
     if (!Object.hasOwn(values, key)) throw new Error("Missing template value: " + key);
     return values[key];
-  });
+  }).replace(/[ \t]+$/gm, "");
 }
 
 function featuredCard([id, status, description], index) {
