@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Erkka Kulmala, tekoäly- ja tietotekniikkakonsultti. Työnäytteitä tekoälyagenttien ohjaamisesta, monivaiheisista työnkuluista ja käyttöön viedyistä ratkaisuista.">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Erkka Kulmala – tekoäly- ja tietotekniikkakonsultti">
+  <meta property="og:description" content="Tekoäly- ja tietotekniikkakonsultin työnäytteitä tekoälyagenttien ohjaamisesta ja monivaiheisista työnkuluista.">
+  <meta property="og:image" content="https://www.erkkakulmala.info/energiatodistus-tampere/assets/erkka-kulmala-energiatodistus.jpg">
+  <title>Erkka Kulmala – tekoäly- ja tietotekniikkakonsultti</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="projects.js" defer></script>
+  <script src="portfolio.js" defer></script>
+</head>
+<body id="alku">
+  <a class="skip" href="#tyonaytteet">Siirry työnäytteisiin</a>
+  <header class="masthead wrap">
+    <a class="brand" href="#alku">Erkka Kulmala</a>
+    <nav aria-label="Päävalikko">
+      <a href="#tyonaytteet">Työnäytteet</a>
+      <a href="#tausta">Tausta</a>
+      <a href="https://fi.linkedin.com/in/erkkakulmala">LinkedIn</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="nimi">
+      <div class="hero-copy">
+        <h1 id="nimi">Erkka<br>Kulmala</h1>
+        <p class="role-title">Tekoäly- ja tietotekniikkakonsultti</p>
+        <p class="intro">Autan asiakasta selvittämään, mitä työssä kannattaa muuttaa ja missä tekoälystä on hyötyä. Erityisosaamiseni on ohjata tekoälyagentteja laajoissa ja monivaiheisissa toteutuksissa. Jaan työn osiin, määrittelen tarkistukset ja varmistan testitapauksilla, että työnkulku toimii.</p>
+        <a class="primary" href="#tyonaytteet">Katso työnäytteet</a>
+      </div>
+      <div class="hero-photo">
+        <img src="erkka.webp" alt="Erkka Kulmala" width="960" height="960" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="work wrap" id="tyonaytteet" aria-labelledby="work-title">
+      <h2 id="work-title">Työnäytteet</h2>
+
+      <article class="feature" aria-labelledby="method-title">
+        <div class="feature-copy">
+          <h3 id="method-title">Miten ohjaan työtä</h3>
+          <p>Selvitän ensin, miten ihmiset tekevät työn nyt ja mitä uuden ratkaisun pitää parantaa. Päätän, mitä tekoälylle kannattaa antaa, mitkä vaiheet hoituvat säännöillä ja missä tarvitaan ihmisen harkintaa.</p>
+          <p>Kokeilen työnkulkua tavallisilla tapauksilla ja poikkeuksilla. Sen perusteella pystyn näyttämään asiakkaalle tai tiimille, mikä toimii ja mitä pitää vielä ratkaista ennen käyttöönottoa.</p>
+        </div>
+
+        <div class="example" aria-labelledby="example-title">
+          <h4 id="example-title">Vertaa työnkulkuja</h4>
+          <div class="example-body">
+            <div class="example-choices" role="group" aria-label="Tarkasteltava työnkulku">
+              <button type="button" aria-pressed="true" data-workflow="puhe">Puhepalvelu</button>
+              <button type="button" aria-pressed="false" data-workflow="asiakirjat">Asiakirjat</button>
+              <button type="button" aria-pressed="false" data-workflow="tyovuorot">Työvuorot</button>
+            </div>
+            <dl class="reading" aria-live="polite">
+              <div><dt>Lähtötilanne</dt><dd id="workflow-input">Soittaja kertoo asiansa omin sanoin.</dd></div>
+              <div><dt>Ratkaisu</dt><dd id="workflow-approach">Puheagentti hakee vastauksen hyväksytystä tietopankista.</dd></div>
+              <div><dt>Mitä testattiin</dt><dd id="workflow-proof">Selainpuhelu vaihtoi kieltä soittajan vahvistuksen jälkeen.</dd></div>
+            </dl>
+            <button type="button" class="underlink workflow-case" data-open="puhepalvelu" aria-haspopup="dialog">Avaa työnäyte</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="catalogue">
+        <div class="filters" role="group" aria-label="Suodata työnäytteitä">
+          <button type="button" data-filter="kaikki" aria-pressed="true">Kaikki</button>
+          <button type="button" data-filter="automaatio" aria-pressed="false">Tekoäly ja automaatio</button>
+          <button type="button" data-filter="palvelut" aria-pressed="false">Verkkopalvelut</button>
+          <button type="button" data-filter="tutkimus" aria-pressed="false">Tutkimus ja kokeilut</button>
+          <button type="button" data-filter="opetus" aria-pressed="false">Opetus ja julkaisut</button>
+        </div>
+        <p id="result-count" class="visually-hidden" aria-live="polite"></p>
+        <div id="project-list" class="project-index"></div>
+        <noscript><p>Vertailu ja työnäytteet avautuvat JavaScriptillä.</p>
+          <ul><li><a href="https://www.energiatodistajat.fi/">Energiatodistajat.fi</a></li><li><a href="https://aittaja.fi/">Aittaja</a></li><li><a href="https://www.wayless.cc/">WayLess</a></li><li><a href="https://kyvyrek.erkkakulmala.info/">Kyvyrek</a></li></ul>
+        </noscript>
+      </div>
+    </section>
+
+    <section id="tausta" class="bio" aria-labelledby="bio-title">
+      <div class="wrap bio-inner">
+        <div>
+          <h2 id="bio-title">Tausta</h2>
+        </div>
+        <div>
+          <p>Olen Aittajan perustajaosakas, insinööri ja yhteisöpedagogi. Olen vetänyt teknistä myyntiä, opettanut prosessi- ja laboratorioalaa ja laatinut energiatodistuksia yli kymmenen vuotta.</p>
+          <p>Omissa ja yhteisissä projekteissa olen soveltanut samaa työtapaa muun muassa puheasiointiin, logistiikkaan, sähkön hintaennusteisiin ja asiakirjojen käsittelyyn. Käytän Codexia toteutukseen ja testaukseen. Työnäytteistä näet oman osuuteni ja sen, mikä on osoitettu testissä tai käytössä.</p>
+          <div class="bio-links">
+            <a href="https://fi.linkedin.com/in/erkkakulmala">LinkedIn-profiili</a>
+            <a href="https://www.erkkakulmala.info/ota-yhteytta/">Yhteystiedot</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span>Erkka Kulmala</span>
+    <a href="#alku">Takaisin alkuun</a>
+  </footer>
+
+  <dialog id="case-dialog" aria-labelledby="case-title">
+    <div class="dialog-frame">
+      <div class="dialog-header">
+        <p class="eyebrow" id="case-context"></p>
+        <form method="dialog"><button class="close-case" type="submit" autofocus>Sulje</button></form>
+      </div>
+      <h2 id="case-title"></h2>
+      <p class="case-intro" id="case-intro"></p>
+      <dl class="case-notes" id="case-notes"></dl>
+      <div class="case-links" id="case-links"></div>
+    </div>
+  </dialog>
+</body>
+</html>
