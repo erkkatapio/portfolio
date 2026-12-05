@@ -8,16 +8,21 @@ const errorCell = (value) => `<td>${formatError.format(value)}<meter min="0" max
 
 export const evidence = {
   reittivaraus: {
-    title: "Miten tilaus helpottui",
+    title: "Mitä tietoa tarvitaan missäkin vaiheessa?",
     className: "evidence-booking",
-    jump: "Katso, mitä tilauspolussa muuttui",
+    jump: "Katso, miten tilauspolku on suunniteltu",
     linkAtTop: true,
     content: `<dl class="case-decisions">
-      <div><dt>Jo kerätyt tiedot mukana</dt><dd>Kun taloyhtiön tiedot ovat jo käytössäni, asiakas saa halutessaan esitäytetyn linkin. Hän voi siirtyä suoraan hinnan ja ajan valintaan sekä tarkistaa tilaajatiedot. Linkissä näkyy tarvittaessa myös pinta-ala-arvion peruste.</dd></div>
-      <div><dt>Edullisin päivä esiin</dt><dd>Kalenteri avasi aiemmin ensimmäisen viikon. Nyt vapaisiin aikoihin perustuvat hinnat näkyvät jo päivän ja viikon valitsimissa. Jos ajat ovat samanhintaisia, käyttöliittymä jättää pois tarpeettoman ”Alkaen”-tekstin.</dd></div>
-      <div><dt>Aikaa voi vertailla rauhassa</dt><dd>Asiakas voi vaihtaa päivää ja kellonaikaa vapaasti. Palvelu pidättää ajan määräajaksi, kun asiakas valitsee <strong>Siirry tilaamaan</strong>. Tilaus vahvistetaan seuraavassa vaiheessa.</dd></div>
+      <div><dt>Hinnan laskemiseen</dt><dd>Asiakas valitsee tarvitsemansa todistuksen ja antaa kohteen osoitteen, rakennustyypin, pinta-alan ja rakentamisajankohdan. Tarkkaa vuosilukua ei tarvitse selvittää, sillä laskurille riittää ikäluokka.</dd></div>
+      <div><dt>Käyntiajan valintaan</dt><dd>Kalenteri näyttää vapaiden aikojen hinnat ja avaa edullisimman päivän. Jos myöhemmin tehdyt varaukset vähentävät käyntiin tarvittavaa ajoa, asiakas voi saada osan säästöstä alennuksena laskulla.</dd></div>
+      <div><dt>Tilausta ja työn tekemistä varten</dt><dd>Yhteystiedot kysytään vasta tilausvaiheessa. Palvelu pidättää ajan määräajaksi, kun asiakas valitsee <strong>Siirry tilaamaan</strong>. Pyydän tarkempia tietoja myöhemmin, jos niitä tarvitaan energiatodistuksen laatimiseen.</dd></div>
     </dl>
-    <p>Julkisessa palvelussa voit kokeilla hinnanhakua ja aikojen vertailua ennen kellonajan valintaa.</p>`
+    <details class="evidence-detail"><summary>Kun kohteen tiedot on jo kerätty</summary>
+      <p>Voin lähettää taloyhtiölle esitäytetyn linkin. Tilaaja voi siirtyä suoraan hinnan ja ajan valintaan ja tarkistaa valmiiksi täytetyt tiedot. Tarvittaessa linkki kertoo myös, mihin pinta-ala-arvio perustuu.</p>
+    </details>
+    <h3>Uudisrakennuksen energiaselvitys</h3>
+    <p>Rakennustyypin valinta näyttää rakennuskohtaisen hinnan. Kokonaishinta näkyy ennen tilausta, ja suunnitelmat voi toimittaa myöhemmin, kun ne ovat valmiit.</p>
+    <a class="text-link" href="https://www.erkkakulmala.info/tilaa-energiaselvitys/">Avaa energiaselvityksen tilauspalvelu</a>`
   },
   wayless: {
     title: "Kuljettajan työ ja reitin poikkeukset",

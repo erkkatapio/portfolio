@@ -28,11 +28,11 @@ export const projects = [
     result: "Valmistelimme verkkovarauksen, yhteisen kuljetuskalenterin ja selkeämmän ajolistan ensimmäiseksi kokonaisuudeksi. Automaattinen tavaroiden hyväksyntä kuvista jäi sen ulkopuolelle. Kuljettajan näkymä jäi suunnitteluehdotukseksi."
   },
   {
-    id: "reittivaraus", title: "Energiatodistuksen tilaus ja ajanvaraus",
+    id: "reittivaraus", title: "Energiatodistus ilman tarjouskierrosta",
     context: "Erkka Kulmalan energiapalvelu · tuotannossa", groups: ["automaatio", "palvelut"],
-    summary: "Asiakas näkee kohteensa hinnan, vertailee vapaita käyntiaikoja ja voi tehdä tilauksen samalla sivulla.",
-    problem: "Asiakkaan pitää tietää, mitä käynti maksaa ja milloin se onnistuu. Hinta riippuu kohteesta, ja käynnin täytyy sopia päivän reitille. Aiemmin kalenteri avasi ensimmäisen viikon, vaikka edullisempi aika olisi ollut myöhemmin.",
-    role: "Hoidan myös palvelun tilauksia ja käyntejä. Päätin, että asiakkaan pitää voida selvittää hinta ja vapaat ajat antamatta yhteystietoja. Codex toteutti ja testasi tilauspolun osoitteesta vahvistukseen. Hyväksyin julkaisun tarkistusten jälkeen.",
+    summary: "Rakensin palvelun, jossa asiakas näkee energiatodistuksen hinnan muutamalla kohdetiedolla ja voi varata käynnin samalla sivulla.",
+    problem: "Asiakas haluaa tietää hinnan ja sopivan käyntiajan ennen päätöstä. Laatijana minun pitää arvioida työn laajuus ja löytää aika, joka sopii päivän muihin ajoihin. Yhdistin nämä samaan palveluun, jotta asiakkaan ei tarvitse odottaa tarjousta tai sopia käyntiä erikseen.",
+    role: "Hoidan itse myös tilauksia ja käyntejä. Määrittelin, mitkä kohdetiedot riittävät hinnan laskemiseen, milloin kysytään yhteystiedot ja miten käynnin sijoittuminen reitille voi vaikuttaa hintaan. Codex toteutti ja testasi tilauspolun osoitteesta vahvistukseen.",
     result: "Tuotantokalenteri näyttää päivä- ja viikkohinnat ja avaa edullisimman vapaan päivän. Hinnanhaku ja kalenterin avaus varmennettiin tuotannossa, varauksen vahvistus eristetyssä testissä. Muutoksen vaikutusta myyntiin tai ajokilometreihin ei ole mitattu.",
     links: [["Katso hinnanlaskenta ja ajanvaraus", "https://www.erkkakulmala.info/energiatodistus-tampere/"]]
   },

@@ -9,7 +9,7 @@ const casePath = (id) => "tyo/" + id + "/";
 const projectById = new Map(projects.map((project) => [project.id, project]));
 
 const featured = [
-  ["reittivaraus", "Tuotannossa", "Asiakas näkee hinnan ja voi verrata käyntiaikoja. Kalenteri avaa valmiiksi edullisimman vapaan päivän."],
+  ["reittivaraus", "Tuotannossa", "Muutamalla kohdetiedolla näkee hinnan ja vapaat ajat. Käynnin voi varata samalla sivulla."],
   ["wayless", "Kenttähavainnot ja testattu demo", "Olin kuljettajien mukana. Ensimmäiseksi ratkaisuksi nousivat verkkovaraus ja yhteinen kalenteri."],
   ["sahkoennusteet", "Julkinen toteumavertailu", "Eri mallit huomiselle, viikolle ja kuukausille. Ennusteiden onnistuminen näkyy julkisessa vertailussa."]
 ];
@@ -55,7 +55,7 @@ function render(template, values) {
 function featuredCard([id, status, description], index) {
   const { title } = projectById.get(id);
   const primary = index === 0;
-  const steps = primary ? `<ol class="feature-path" role="list" aria-label="Tilauspolku"><li>Kohde</li><li>Hinta ja vapaat ajat</li><li>Tilaus</li></ol>` : "";
+  const steps = primary ? `<ol class="feature-path" role="list" aria-label="Tilauspolku"><li>Kohdetiedot</li><li>Hinta ja vapaat ajat</li><li>Yhteystiedot ja tilaus</li></ol>` : "";
   return `<article class="feature-card${primary ? " feature-card--lead" : ""}">
     <p class="label">${escape(status)}</p>
     <h3><a href="${casePath(id)}">${escape(title)}</a></h3>
