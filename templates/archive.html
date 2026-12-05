@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Erkka Kulmalan työnäytteet tekoälystä, automaatiosta, verkkopalveluista, kokeiluista ja opetuksesta.">
+  <meta name="theme-color" content="#f6f3eb">
+  <link rel="canonical" href="{{site-url}}tyot/">
+  <title>Kaikki työnäytteet – Erkka Kulmala</title>
+  <link rel="icon" href="../favicon.png?v=taitos" type="image/png" sizes="48x48">
+  <link rel="stylesheet" href="../portfolio.css">
+  <script src="../portfolio.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#sisalto">Siirry sisältöön</a>
+  <header class="masthead wrap">
+    <a class="brand" href="../">Erkka Kulmala</a>
+    <nav aria-label="Päävalikko">
+      <a href="../#tyonaytteet">Valitut työt</a>
+      <a href="../#tyoskentely">Työtapani</a>
+      <a href="../#yhteys" class="nav-contact">Ota yhteyttä</a>
+    </nav>
+  </header>
+  <main id="sisalto" class="archive wrap section-pad" tabindex="-1">
+    <h1 id="tyoarkisto">Kaikki työnäytteet</h1>
+    <div class="filters" role="group" aria-label="Suodata työnäytteitä" hidden>
+      <button type="button" data-filter="kaikki" aria-pressed="true">Kaikki</button>
+      <button type="button" data-filter="demot" aria-pressed="false">Kokeiltavat palvelut</button>
+      <button type="button" data-filter="automaatio" aria-pressed="false">Tekoäly ja automaatio</button>
+      <button type="button" data-filter="palvelut" aria-pressed="false">Verkkopalvelut</button>
+      <button type="button" data-filter="tutkimus" aria-pressed="false">Tutkimus ja kokeilut</button>
+      <button type="button" data-filter="opetus" aria-pressed="false">Opetus ja julkaisut</button>
+    </div>
+    <p class="result-count" id="result-count" role="status" hidden></p>
+    <ul class="project-index">
+      {{project-index}}
+    </ul>
+  </main>
+  <footer class="footer wrap">
+    <span>Erkka Kulmala</span>
+    <a href="../">Etusivu</a>
+  </footer>
+</body>
+</html>

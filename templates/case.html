@@ -23,20 +23,20 @@
     <a class="brand" href="../../">Erkka Kulmala</a>
     <nav aria-label="Päävalikko">
       <a href="../../#tyonaytteet">Työnäytteet</a>
-      <a href="../../#tausta">Tausta</a>
+      <a href="../../#tyoskentely">Työtapani</a>
       <a href="../../#yhteys" class="nav-contact">Ota yhteyttä</a>
     </nav>
   </header>
 
-  <main id="sisalto" class="case wrap">
-    <a class="text-link archive-return" href="../../#tyoarkisto">Takaisin työnäytteisiin</a>
+  <main id="sisalto" class="case wrap" tabindex="-1">
+    <a class="text-link archive-return" href="../../#tyonaytteet">Takaisin valittuihin töihin</a>
     <article>
       <header class="case-header">
         <p class="label">{{context}}</p>
         <h1>{{title}}</h1>
         <p class="lead">{{summary}}</p>
+        {{case-jump}}
       </header>
-      {{case-evidence}}
       <div class="case-layout">
         <div class="case-notes">
           <section aria-labelledby="case-proof">
@@ -46,16 +46,17 @@
           </section>
         </div>
         <div class="case-notes">
-          <section aria-labelledby="case-role">
-            <h2 id="case-role">Oma osuuteni</h2>
-            <p>{{role}}</p>
-          </section>
           <section aria-labelledby="case-problem">
             <h2 id="case-problem">Lähtötilanne</h2>
             <p>{{problem}}</p>
           </section>
+          <section aria-labelledby="case-role">
+            <h2 id="case-role">Oma osuuteni</h2>
+            <p>{{role}}</p>
+          </section>
         </div>
       </div>
+      {{case-evidence}}
       {{related}}
     </article>
     <footer class="case-footer">

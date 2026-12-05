@@ -1,18 +1,50 @@
+const forecastComparison = [
+  ["Huomisen vartit", "15 päivää", 3.276, 3.167],
+  ["Viikon päähän annettu päiväkeskiarvo", "34 päivää", 4.179, 3.729],
+  ["Kuukausihinta ilman futuuria", "14 kuukautta, historiallinen toisto", 2.279, 2.154]
+];
+const formatError = new Intl.NumberFormat("fi-FI", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const errorCell = (value) => `<td>${formatError.format(value)}<meter min="0" max="5" value="${value}" aria-hidden="true"></meter></td>`;
+
 export const evidence = {
   reittivaraus: {
-    title: "Mitä ajan valinta muuttaa?",
-    className: "evidence-route",
-    sourceCase: "wayless",
-    content: `<p>WayLessin julkisessa demossa perjantain klo 9–11 valinta sijoittaa uuden varauksen päivän kahden muun työn edelle. Ajan vaihtaminen vaihtaa myös ajolistan.</p>
-    <ol class="route-schedule" role="list" aria-label="Perjantain esimerkkiajot">
-      <li><span>9–11</span><strong>Uusi varaus</strong></li>
-      <li><span>12–14</span><strong>Nouto</strong></li>
-      <li><span>14–16</span><strong>Toimitus</strong></li>
-    </ol>`
+    title: "Miten tilaus helpottui",
+    className: "evidence-booking",
+    jump: "Katso, mitä tilauspolussa muuttui",
+    linkAtTop: true,
+    content: `<dl class="case-decisions">
+      <div><dt>Jo kerätyt tiedot mukana</dt><dd>Kun taloyhtiön tiedot ovat jo käytössäni, asiakas saa halutessaan esitäytetyn linkin. Hän voi siirtyä suoraan hinnan ja ajan valintaan sekä tarkistaa tilaajatiedot. Linkissä näkyy tarvittaessa myös pinta-ala-arvion peruste.</dd></div>
+      <div><dt>Edullisin päivä esiin</dt><dd>Kalenteri avasi aiemmin ensimmäisen viikon. Nyt vapaisiin aikoihin perustuvat hinnat näkyvät jo päivän ja viikon valitsimissa. Jos ajat ovat samanhintaisia, käyttöliittymä jättää pois tarpeettoman ”Alkaen”-tekstin.</dd></div>
+      <div><dt>Aikaa voi vertailla rauhassa</dt><dd>Asiakas voi vaihtaa päivää ja kellonaikaa vapaasti. Palvelu pidättää ajan määräajaksi, kun asiakas valitsee <strong>Siirry tilaamaan</strong>. Tilaus vahvistetaan seuraavassa vaiheessa.</dd></div>
+    </dl>
+    <p>Julkisessa palvelussa voit kokeilla hinnanhakua ja aikojen vertailua ennen kellonajan valintaa.</p>`
+  },
+  wayless: {
+    title: "Kuljettajan työ ja reitin poikkeukset",
+    className: "evidence-field",
+    jump: "Katso havainnot ja suunnittelupäätökset",
+    content: `<div class="field-layout">
+      <section><h3>Mitä kentällä selvisi</h3>
+        <dl class="case-decisions">
+          <div><dt>Tiedot olivat hajallaan</dt><dd>Kuljettajat etsivät osoite- ja rappumerkintöjä eri kartoista ja kopioivat puhelinnumeroita. Ehdotimme seuraavan käynnin tietoja, soittamista ja karttaa samalle ruudulle.</dd></div>
+          <div><dt>Valmistuminen kirjattiin käsin</dt><dd>Kuljettaja muokkasi valmistumistekstiä käsin. Ehdotimme kuittausta, joka kohdistuu suoraan oikeaan käyntiin.</dd></div>
+        </dl>
+        <p>Näkymää on vielä kokeiltava kuljettajien omilla työvälineillä.</p>
+      </section>
+      <section class="field-test"><h3>Erillinen reitityskoe</h3>
+        <p>Kun auto keskeyttää työn ja palaa ajoon, uusi reitti alkaa auton todellisesta sijainnista. Demossa jo tehdyt käynnit ja autossa oleva kuorma säilyivät. Jos kelvollista reittiä ei löytynyt, järjestelmä ilmoitti siitä.</p>
+        <p class="field-score"><strong>384</strong> synteettistä testitapausta</p>
+        <details class="evidence-detail"><summary>Mitä testissä vaihdeltiin?</summary>
+          <p>Katkon alkuaikaa, autoa, kesken olevan käynnin ratkaisua ja paluuviivettä vaihdeltiin demojulkaisuun valmistellussa ohjelmistoversiossa. Julkaistussa testipalvelussa kokeiltiin lisäksi tulevan päivän keskeytys ja paluu kolmesti.</p>
+        </details>
+      </section>
+    </div>`
   },
   oncefetched: {
-    title: "Ajokuitin voi tarkistaa",
+    title: "Kokeile ajokuitin varmennusta",
     className: "evidence-receipt",
+    jump: "Siirry varmennusohjeeseen",
+    linkAtTop: true,
     content: `<div class="receipt">
       <div>
         <h3>Suomen H-alkuiset kunnat</h3>
@@ -22,7 +54,8 @@ export const evidence = {
         <div><dt>Varmennus vertaa</dt><dd>Mallia, ohjeita ja tallennettua vastausta</dd></div>
         <div><dt>Hyväksytty tarkistus</dt><dd><time datetime="2026-12-05">05.12.2026</time></dd></div>
       </dl>
-    </div>`
+    </div>
+    <p>Ratkaisin, mitä ostaja tarvitsee arvioidakseen aineiston alkuperää ennen tilausta. Ajokuitti sitoo mallille annetut ohjeet ja tallennetun vastauksen tarkisteeseen. Näytteen voi tarkistaa ilman maksua tai tilausta.</p>`
   },
   humak: {
     title: "Mitä työpajapohja ohjasi tekemään",
@@ -46,42 +79,63 @@ export const evidence = {
         <tr><th scope="row">Kertoo, milloin asiakas kuulee lisää</th><td>1</td><td>0</td></tr>
       </tbody>
       <tfoot><tr><th scope="row">Pisteet</th><td>2 / 3</td><td>2 / 3</td></tr></tfoot>
-    </table>`
+    </table>
+    <p>Yritys määrittelee, mitä tehtävällä halutaan selvittää. Koepaketin tarkastuksessa yhdistetään työssä tarvittava taito, tehtävässä näkyvä toiminta ja sille annetut pisteet. Codex tarkistaa arviointiperusteet teknisesti, ja erillisessä Codex-katselmuksessa etsitään muita selityksiä sille, miksi vastaaja sai tietyt pisteet.</p>`
+  },
+  vuorova: {
+    title: "Yksi poissaolo, yksi muuttunut vuoro",
+    className: "evidence-booking",
+    jump: "Katso, mitä poissaolokokeessa tarkistettiin",
+    content: `<ol class="evidence-steps" role="list">
+      <li><strong>Työnjohto kirjaa poissaolon</strong><span>Ilmoitus voi tulla myös puhelimitse. Työnjohto merkitsee, ketä ja mitä vuoroa se koskee.</span></li>
+      <li><strong>Optimointi ehdottaa korjausta</strong><span>Lukitut vuorot säilyvät. Korjausehdotus minimoi muutokset niin pitkälle kuin miehitys, osaamiset ja tuntirajat sallivat.</span></li>
+      <li><strong>Työnjohto tarkistaa ja julkaisee</strong><span>Palvelu tarkistaa jaksotunnit ja näyttää, mitkä vuorot muuttuvat. Hyväksytty lista julkaistaan uutena versiona.</span></li>
+    </ol>
+    <p>Yhden poissaolon vähimmäiskorjaus toteutui kaikissa kolmessa synteettisessä kokeessa. Mukana oli 8, 32 ja 80 henkilöä. Suurempien alkuperäisten listojen laadun optimaalisuus jäi laskenta-ajalla avoimeksi. Työajansäästöä oikeassa yrityksessä ei ole mitattu.</p>`
   },
   sahkoennusteet: {
-    title: "Vaerivon ennusteita verrataan toteumaan",
+    title: "Miten Vaerivo muodostaa ennusteen",
     className: "evidence-forecast",
-    content: `<p>Tulostaulun varttihintasarja, viimeiset 30 päivää. Otos <time datetime="2026-12-05">05.12.2026</time>.</p>
-    <dl class="forecast-metrics">
-      <div><dt>Kattavuus</dt><dd>100 %</dd></div>
-      <div><dt>Keskivirhe</dt><dd>4,04 <small>snt/kWh</small></dd></div>
-    </dl>
-    <p>Tarkistushetkellä taulussa oli yksi ennustaja. Valitse palvelussa <strong>Ero toteumaan</strong>, jos haluat tutkia, miten virhe vaihtelee päivän aikana.</p>`
+    jump: "Katso aineistot ja mallivertailu",
+    linkAtTop: true,
+    content: `<ol class="evidence-steps" role="list">
+      <li><strong>Lähteet aikaleimoineen</strong><span>Fingridin kulutus-, tuuli- ja aurinkoennusteet, Energy-Chartsin aluehinnat, ECMWF:n säämalli ja Nord Poolin voimalailmoitukset.</span></li>
+      <li><strong>Eri malli eri aikajänteille</strong><span>Huomisen malli korjaa hintatasoa aiempien virheiden perusteella. Viikkomalli hyödyntää alueellista sää- ja hintatietoa. Kuukausimallissa ydinvoiman ilmoitettu kapasiteetti yhdistyy pidemmän ajan käyttöasteeseen.</span></li>
+      <li><strong>Vertailu määräajan jälkeen</strong><span>Ennuste jätetään ennen määräaikaa ja vastaanottokuitti säilytetään. Toteutunutta hintaa voi käyttää ennusteen arviointiin, kun kohdejakso on päättynyt.</span></li>
+    </ol>
+    <h3>Marraskuun 2026 kehitysvertailu</h3>
+    <p>Keskimääräinen absoluuttinen hintavirhe, snt/kWh ilman arvonlisäveroa. Pienempi luku tarkoittaa pienempää virhettä.</p>
+    <table class="comparison-table forecast-table">
+      <caption class="visually-hidden">Ennustevirhe aiemmalla mallilla ja Vaerivo V4.8:lla</caption>
+      <thead><tr><th scope="col">Ennuste</th><th scope="col">Aiempi</th><th scope="col">V4.8</th></tr></thead>
+      <tbody>${forecastComparison.map(([series, period, oldError, newError]) =>
+        `<tr><th scope="row">${series} <small>${period}</small></th>${errorCell(oldError)}${errorCell(newError)}</tr>`).join("\n")}</tbody>
+    </table>
+    <p>Vertailupäiviä käytettiin viikkomallin painon valinnassa. Kevään erillisessä viikkokokeessa virhe kasvoi hieman, ja kuukausimallin hyöty jäi epävarmaksi.</p>
+    <details class="evidence-detail"><summary>Mitä opimme ennustevirheistä ja lähteistä?</summary>
+      <p>Huomisen mallissa Codex kokeili kahta korjausta. Malli säätää tuntien hintatasoa enintään seitsemän aiemman ennusteen suhteellisten virheiden mediaanilla, kun kohdejaksojen hinnat ovat toteutuneet. Varttien välistä vaihtelua se arvioi muun muassa 84 päivän hintahistoriasta. Viikolla tuulituotannon yliarvio ja hinnan aliarvio osuivat usein samoille päiville. Viikkomalli painottaa alueellista sää- ja hintakorjausta 0–25 % Suomen lämpötilaennusteen mukaan.</p>
+      <p>Vaerivon syyskuun 2026 V3.5-lähdekokeessa 476 rekisteröidystä sarakkeesta käytettävissä oli päiväajossa 342 ja marraskuun kohdekuukauden ajossa 238. Malli hyväksyy vain riittävän tuoreet ennusteet kyseiselle kohdejaksolle. Fingridin suoriin ennusteisiin perustuva kansallinen malli voi jatkaa, vaikka erillinen sääsyöte puuttuisi.</p>
+      <p>Viikko- ja kuukausimallin oppivassa lisäkorjauksessa toteumien on oltava vähintään 48 tuntia vanhoja. Opetukseen käytettyjen toteumien pitää myös olla saatavilla ennen ensimmäistä tarkistusennustetta.</p>
+    </details>
+    <p>Julkisessa vertailussa valitse <strong>Ero toteumaan</strong>, jos haluat nähdä, missä kohtaa päivää ennuste poikkesi hinnasta. Tämä näkymä päivittyy erikseen kehitysvertailusta.</p>`
+  },
+  energiatodistusautomaatio: {
+    title: "Laskentatuloksesta takaisin lähteeseen",
+    className: "evidence-energy",
+    anchor: "tyotapa",
+    jump: "Katso raportti ja puuttuvan tiedon tapaus",
+    content: `<p>Alla oleva synteettinen esimerkki näyttää, miten uudisrakennuksen selvitys koostaa laskennan tuloksia ja mitä tapahtuu, kun kohteen lähtötiedosto puuttuu.</p>
+    <div class="energy-evidence">
+      <section><h3>Lähtötiedot löytyvät</h3>
+        <p>Synteettisestä laskentaraportista poimittiin pinta-ala sekä sähkön ja kaukolämmön ostoenergia. PDF:n sivulla 2 näkyvät arvot ja kertoimet, joista E-luku muodostuu.</p>
+        <p class="calculation"><span class="visually-hidden">Sähkö 3 000 kertaa 1,20 plus kaukolämpö 14 500 kertaa 0,50. Jaettuna 145 neliömetrillä ja pyöristettynä ylöspäin tulos on 75.</span><span aria-hidden="true">(3 000 × 1,20 + 14 500 × 0,50) <span class="calculation-result">/ 145 = 74,83 → <strong>75</strong></span></span></p>
+        <a class="text-link" href="../../assets/energiaselvitys-esimerkki.pdf">Energiaselvityksen esimerkki (PDF, 3 sivua)</a>
+      </section>
+      <section><h3>Lähtötieto puuttuu</h3>
+        <p>Kun kohteen lähtötiedosto poistetaan, ajo kertoo, mikä tiedosto pitää palauttaa. Aiempi selvitys siirtyy historiaan, jotta se ei jää näkyviin nykyisen ajon tuloksena.</p>
+        <a class="text-link" href="../../assets/energiaselvitys-tarkistus.pdf">Puuttuvan lähtötiedon raportti (PDF, 1 sivu)</a>
+      </section>
+    </div>
+    <p class="fine-print">PDF:t ovat raportointityönkulun testiaineistoa. Laskentatulokset ja vertailuarvot koskevat kuvitteellista kohdetta.</p>`
   }
 };
-
-export const trace = `<section class="case-evidence evidence-trace" id="tyotapa" aria-labelledby="case-evidence-title">
-  <div class="method-layout">
-    <div>
-      <h2 id="case-evidence-title">Milloin mitta jää tarkistettavaksi?</h2>
-      <p>Vertaa pohjapiirroksen ja ikkunataulukon leveyttä. Kokeile, miten ristiriita vaikuttaa pinta-alan laskentaan.</p>
-      <p class="fine-print">Esimerkissä käytetään kuvitteellisia mittoja.</p>
-      <img class="trace-art" src="../../assets/lahdeketju.webp" width="800" height="600" alt="" loading="lazy">
-    </div>
-    <div>
-      <div class="trace-controls" role="group" aria-label="Valitse ikkunataulukon leveys" hidden>
-        <button type="button" aria-pressed="true" data-scenario="same">Leveys 1 200 mm</button>
-        <button type="button" aria-pressed="false" data-scenario="different">Leveys 1 300 mm</button>
-      </div>
-      <dl class="trace-sources">
-        <div><dt>Pohjapiirros</dt><dd>1 200 × 1 500 mm</dd></div>
-        <div><dt>Ikkunataulukko</dt><dd id="trace-width">1 200 mm leveä</dd></div>
-      </dl>
-      <div class="trace-result" id="trace-result" aria-live="polite" aria-atomic="true">
-        <strong id="trace-decision">Ehdotus laskentaan</strong>
-        <span id="trace-detail">1,20 m × 1,50 m = 1,80 m². Lähteet ja kaava säilyvät arvon mukana.</span>
-      </div>
-      <noscript><p>Jos taulukossa leveys on 1 300 mm, arvo jää odottamaan tarkistusta.</p></noscript>
-    </div>
-  </div>
-</section>`;

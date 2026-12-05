@@ -2,12 +2,12 @@
 
 export const projects = [
   {
-    id: "energiatodistusautomaatio", title: "Piirustuksesta laskennan lähtötiedoksi",
-    context: "Energiatodistus · käytössä omassa asiakastyössä", groups: ["automaatio"],
-    summary: "Rakennuksen mitat ja rakennetiedot kulkevat piirustuksesta laskentaan lähdeviitteineen.",
-    problem: "Energiatodistus perustuu useaan asiakirjaan, kohdehavaintoihin ja tarvittaessa perusteltuihin oletuksiin. Jokaisen laskennassa käytetyn arvon alkuperä pitää pystyä selvittämään.",
-    role: "Määrittelin, mitä tietoja piirustuksista poimitaan ja milloin arvo vaatii tarkistuksen. Teen kohdekäynnin, tarkistan laskennan ja vastaan valmiista todistuksesta.",
-    result: "Omassa palvelussani käytettävä työnkulku säilyttää yhteyden piirustukseen, raakamittaan ja käytettyyn laskukaavaan. Tarkastan epäselvät kohdat ennen laskentaa.",
+    id: "energiatodistusautomaatio", title: "Energiatodistuksen lähteet ja laskenta",
+    context: "Oma energiapalvelu · työnkulku käytössä, esimerkkiraportti testiaineistolla", groups: ["automaatio"],
+    summary: "Laskennan pitää osoittaa, mistä lähtöarvot tulevat. Puuttuva tieto voi pysäyttää uuden raportin muodostamisen.",
+    problem: "Rakennuksen energiatehokkuuden arvioinnissa tarvitaan tietoa muun muassa rakenteista, ilmanvaihdosta ja ostoenergiasta. Jos suunnitelmat muuttuvat, selvityksen tekijän pitää tietää, mihin versioon tulos perustuu ja mitä pitää laskea uudelleen.",
+    role: "Määrittelin lähtötietojen jäljitettävyyden ja tarkastuksen vaatimukset. Codex toteutti poiminnan, raportoinnin ja testit. Omassa asiakastyössäni vastaan laskennan ja todistuksen tarkastamisesta.",
+    result: "Käytän asiakastyössä lähteisiin sidottua laskentaa. Uudisrakennuksen synteettisessä ajossa erillinen tarkistus kävi läpi 81 poimittua arvoa. Kun kohteen lähtötiedosto poistettiin, uusi ajo tuotti tarkistusraportin ja siirsi aiemman selvityksen historiaan.",
     links: [["Energiatodistuspalvelu", "https://www.erkkakulmala.info/energiatodistus-tampere/"]]
   },
   {
@@ -21,30 +21,29 @@ export const projects = [
   },
   {
     id: "wayless", title: "WayLess",
-    context: "Aittaja · julkinen demo", groups: ["palvelut", "tutkimus"],
-    summary: "Ajanvaraus näyttää, miten asiakkaan valitsema käyntiaika sijoittuu päivän ajoreitille.",
-    problem: "Liikkuvassa työssä vapaan ajan lisäksi pitää huomioida, missä päivän muut käynnit ovat.",
-    role: "Vastaan tiimissä WayLessin tuotekuvauksesta ja kehityssuunnasta. Olen rajannut tiimin kanssa, miten liikkuvaa työtä tekevä yritys tarjoaa käyntiaikoja.",
-    result: "Valitse demossa perjantai klo 9–11. Uusi varaus näkyy silloin perjantain ajolistalla. Omassa energiapalvelussani samaa ajanvarauksen periaatetta käytetään asiakastyössä.",
-    links: [["Kokeile WayLessin demoa", "https://www.wayless.cc/#demo"]]
+    context: "Aittaja · asiakastyön havainnointi ja testattu demo", groups: ["palvelut", "tutkimus"],
+    summary: "Kuljettajien mukana näin, missä tieto katkesi myymälän ja auton välillä. Asiakkaan tärkein toive oli mahdollisuus varata nouto verkossa.",
+    problem: "Reittioptimointi oli tuotekehityksen lähtökohta. Asiakas nosti tärkeimmäksi sen, että noudon voi varata verkossa. Kuljettajan arjessa taas aikaa kului puhelinnumeroiden kopiointiin ja työn valmistumisen kirjaamiseen käsin.",
+    role: "Osallistuin asiakkaan työpäivään ja kävin työnkulun läpi henkilökunnan kanssa. Rajasin sen pohjalta ensimmäisen kokonaisuuden yhdessä tiimin kanssa. Codex ehdotti kentällä havaittuihin pulmiin näkymää, jossa seuraavan käynnin tiedot, soittaminen ja kuittaus ovat samalla ruudulla.",
+    result: "Valmistelimme verkkovarauksen, yhteisen kuljetuskalenterin ja selkeämmän ajolistan ensimmäiseksi kokonaisuudeksi. Automaattinen tavaroiden hyväksyntä kuvista jäi sen ulkopuolelle. Kuljettajan näkymä jäi suunnitteluehdotukseksi."
   },
   {
-    id: "reittivaraus", title: "Hinta ja reittiin sopiva käyntiaika",
+    id: "reittivaraus", title: "Energiatodistuksen tilaus ja ajanvaraus",
     context: "Erkka Kulmalan energiapalvelu · tuotannossa", groups: ["automaatio", "palvelut"],
-    summary: "Asiakas näkee kohteensa hinnan ja vapaat ajat. Kalenteri suosittelee päivän reitille sopivia käyntejä.",
-    problem: "Hinta riippuu kohteen ominaisuuksista ja sijainnista. Puhelimessa sovittu vapaa aika voi kasvattaa työpäivän ajomatkaa.",
-    role: "Määrittelin tilauspolun, hinnoitteluperiaatteen ja hyväksymiskriteerit. Kävin läpi tuotantotarkistukset ja hyväksyin julkaisun.",
-    result: "Osoitehaku, reititys, hintojen laskenta ja ajanvalinta tarkistettiin tuotannossa. Varauksen vahvistus testattiin eristetyssä ympäristössä. Toteutunutta myynti- ja päästövaikutusta ei ole mitattu.",
+    summary: "Asiakas näkee kohteensa hinnan, vertailee vapaita käyntiaikoja ja voi tehdä tilauksen samalla sivulla.",
+    problem: "Asiakkaan pitää tietää, mitä käynti maksaa ja milloin se onnistuu. Hinta riippuu kohteesta, ja käynnin täytyy sopia päivän reitille. Aiemmin kalenteri avasi ensimmäisen viikon, vaikka edullisempi aika olisi ollut myöhemmin.",
+    role: "Hoidan myös palvelun tilauksia ja käyntejä. Päätin, että asiakkaan pitää voida selvittää hinta ja vapaat ajat antamatta yhteystietoja. Codex toteutti ja testasi tilauspolun osoitteesta vahvistukseen. Hyväksyin julkaisun tarkistusten jälkeen.",
+    result: "Tuotantokalenteri näyttää päivä- ja viikkohinnat ja avaa edullisimman vapaan päivän. Hinnanhaku ja kalenterin avaus varmennettiin tuotannossa, varauksen vahvistus eristetyssä testissä. Muutoksen vaikutusta myyntiin tai ajokilometreihin ei ole mitattu.",
     links: [["Katso hinnanlaskenta ja ajanvaraus", "https://www.erkkakulmala.info/energiatodistus-tampere/"]]
   },
   {
-    id: "sahkoennusteet", title: "Vaerivo ja Sähköennustajat",
+    id: "sahkoennusteet", title: "Vaerivo – sähkön hintaennuste",
     context: "Sähkön hintaennuste · julkinen toteumavertailu", groups: ["automaatio", "tutkimus"],
-    summary: "Ajastettu hintaennuste osallistuu kilpailuun, jossa ennusteita verrataan toteutuneisiin varttihintoihin.",
-    problem: "Mallien vertaaminen vaatii yhteisen määräajan, samat kohdejaksot ja tiedon siitä, mitä ennustettiin ennen toteumaa.",
-    role: "Määrittelin Vaerivon toistuvan ennusteajon ja toteumaseurannan tavoitteen. Hyväksyin ennusteiden toimittamisen Sähköennustajiin.",
-    result: "Varmistimme käyttöönotossa, että palvelu kuittaa ennusteen vastaanotetuksi ja julkaistut arvot voi lukea vertailusta. Ennustaja voi salata arvot omalla laitteellaan. Vertailu avaa ne ennustejakson päätyttyä.",
-    links: [["Sähköennustajien toteumat ja ennusteet", "https://aittaja.fi/sahkoennustajat"]]
+    summary: "Suomen pörssisähkön hintamalli yhdistää sähkömarkkina- ja säätietoa. Ennen määräaikaa jätettyjä ennusteita voi verrata toteutuneisiin hintoihin.",
+    problem: "Huomisen varttihinnan ja tulevan kuukauden keskihinnan ennustaminen vaatii eri tietoja. Mallivertailu vääristyy, jos uudelle mallille annetaan jälkikäteen havaintoja, joita aiemmalla mallilla ei ollut käytettävissä.",
+    role: "Asetin ennusteajon, arvioinnin ja julkaisun tavoitteet. Codex rakensi lähteiden keruun, toteutti vertailuja ja kokeili mallikorjauksia. Valitsin käyttöönotettavat versiot kokeiden ja julkaisuvarmennuksen perusteella.",
+    result: "Viikon päähän annetun päiväkeskiarvon keskimääräinen absoluuttinen hintavirhe laski 34 päivän kehitysvertailussa 4,18:sta 3,73 senttiin kilowattitunnilta. Jaksoa käytettiin uuden mallin painotuksen valinnassa. Käyttöönotossa vertasimme palvelusta luettuja 35 232 varttiarvoa ja 14 ennusteen aikaleimoja lähetettyihin.",
+    links: [["Katso toteumat Sähköennustajissa", "https://aittaja.fi/sahkoennustajat"]]
   },
   {
     id: "sudoku", title: "Opastava Sudoku",
@@ -84,11 +83,11 @@ export const projects = [
   },
   {
     id: "vuorova", title: "Vuorova",
-    context: "Työvuorojen optimointi · pilvitesti", groups: ["automaatio", "tutkimus"],
-    summary: "Suojatussa kokeessa suunniteltiin ja täytettiin 250 vuoroa 80 kuvitteelliselle työntekijälle.",
-    problem: "Viikon työvuorojen laskenta on vasta alku. Listaa pitää pystyä myös muuttamaan, kun työntekijä jää pois.",
-    role: "Ohjasin kehitystä ja toin optimointimallin aiemmasta projektistani. Rajasin kokeeseen henkilöstön tuonnin, julkaisun ja poissaolon korjauksen.",
-    result: "Pilvitesteissä laadittiin, julkaistiin ja korjattiin viikkolista kolmella testiaineistolla, joissa oli 8, 32 ja 80 kuvitteellista työntekijää."
+    context: "Työvuorosuunnittelu · suojattu pilvitesti", groups: ["automaatio", "tutkimus"],
+    summary: "Kun työntekijä jää pois, Vuorova etsii korjausta julkaistuun työvuorolistaan ja pyrkii muuttamaan mahdollisimman harvaa vuoroa.",
+    problem: "Poissaolon korjaaminen voi vaikuttaa useaan tiimiin. Työnjohdon pitää nähdä uuden listan vaikutus miehitykseen ja jokaisen työntekijän tunteihin ennen julkaisua.",
+    role: "Toin optimointimallin aiemmasta projektistani ja rajasin kokeeseen henkilöstön tuonnin, julkaisun ja poissaolon korjauksen. Codex toteutti korjauksen, julkaisuversioinnin ja erilliset tarkistukset.",
+    result: "Suojatussa pilvikokeessa suurimman testiviikon kaikki 250 vuoroa täyttyivät. Yhden poissaolon korjaus vaihtoi yhden vuoron työntekijän. Aineistossa oli 80 kuvitteellista työntekijää viidessä tiimissä."
   },
   {
     id: "yritysapuri", title: "Yritysapuri ja Tilisuvi",

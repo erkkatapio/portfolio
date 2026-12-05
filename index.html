@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Erkka Kulmala, tekoäly- ja tietotekniikkakonsultti. Työnäytteitä agenttityöstä, työnkulkujen suunnittelusta ja käyttöönotosta.">
+  <meta name="description" content="Erkka Kulmala suunnittelee digitaalisia palveluja ja tekoälyä hyödyntäviä työnkulkuja. Työnäytteet kertovat, miten havainnoista syntyy toimivia ratkaisuja.">
   <meta name="theme-color" content="#f6f3eb">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fi_FI">
   <meta property="og:title" content="Erkka Kulmala – tekoäly- ja tietotekniikkakonsultti">
-  <meta property="og:description" content="Työnäytteitä ajanvarauksesta, tekoälyajon varmennuksesta ja työpajojen suunnittelusta.">
+  <meta property="og:description" content="Työnäytteitä palvelumuotoilusta, sähkön hintaennusteista ja tekoälyn käytöstä tuotekehityksessä.">
   <meta property="og:url" content="{{site-url}}">
   <meta property="og:image" content="{{site-url}}erkka.webp">
   <meta property="og:image:alt" content="Erkka Kulmala">
@@ -19,26 +19,26 @@
   <link rel="stylesheet" href="portfolio.css">
   <script src="portfolio.js" defer></script>
 </head>
-<body id="alku">
+<body id="alku" data-case-ids="{{case-ids}}">
   <a class="skip" href="#sisalto">Siirry sisältöön</a>
   <header class="masthead wrap">
     <a class="brand" href="#alku">Erkka Kulmala</a>
     <nav aria-label="Päävalikko">
       <a href="#tyonaytteet">Työnäytteet</a>
-      <a href="#tausta">Tausta</a>
+      <a href="#tyoskentely">Työtapani</a>
       <a href="#yhteys" class="nav-contact">Ota yhteyttä</a>
     </nav>
   </header>
 
-  <main id="sisalto">
+  <main id="sisalto" tabindex="-1">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="label">Tekoäly- ja tietotekniikkakonsultti</p>
-        <h1 id="hero-title">Tekoälyä, jonka <em>jäljen voi tarkistaa.</em></h1>
-        <p class="lead">Autan tiimejä suunnittelemaan ja testaamaan uusia työnkulkuja. Määrittelen, mitä automaatio hoitaa, mitä ihmisen pitää tarkistaa ja mistä nähdään, toimiiko ratkaisu.</p>
+        <h1 id="hero-title">Menen sinne, missä <em>työ tehdään.</em></h1>
+        <p class="lead">Selvitän työntekijöiden ja asiakkaiden kanssa, missä työssä syntyy turhia vaiheita. Suunnittelen, rakennan ja testaan digitaalisia palveluja ja tekoälyä hyödyntäviä työnkulkuja.</p>
         <div class="actions">
           <a class="button button-dark" href="#tyonaytteet">Katso valitut työt</a>
-          <a class="text-link" id="tyotapa" href="tyo/energiatodistusautomaatio/#tyotapa">Tarkista ikkunamitta</a>
+          <a class="text-link" href="#tyoskentely">Näin työskentelen</a>
         </div>
       </div>
       <img class="hero-art" src="assets/taitos.webp" srcset="assets/taitos-pieni.webp 540w, assets/taitos.webp 960w" sizes="(max-width: 760px) calc(100vw - 2.5rem), 42vw" alt="" width="960" height="1200" fetchpriority="high">
@@ -48,31 +48,30 @@
       <div class="wrap section-pad">
         <header class="section-heading">
           <h2 id="work-title">Valitut työt</h2>
-          <a class="text-link" href="./#tyoarkisto">Kaikki työnäytteet</a>
         </header>
         <div class="featured">
           {{featured}}
         </div>
-        <p class="demo-link" hidden><a class="text-link" href="?aihe=demot#tyoarkisto">Katso kaikki avoimet demot</a></p>
+        <aside class="work-next" id="tyoarkisto" aria-label="Lisää työnäytteitä">
+          <a class="text-link" href="tyo/oncefetched/">OnceFetchedin ajokuitti</a>
+          <a class="text-link" href="tyo/humak/">Humakin verkkotyöpajat</a>
+          <a class="text-link" href="tyot/">Selaa kaikkia työnäytteitä</a>
+        </aside>
       </div>
     </section>
 
-    <section class="archive wrap section-pad" id="tyoarkisto" aria-labelledby="archive-title">
-      <header class="section-heading">
-        <h2 id="archive-title">Kaikki työnäytteet</h2>
-      </header>
-      <div class="filters" role="group" aria-label="Suodata työnäytteitä" hidden>
-        <button type="button" data-filter="kaikki" aria-pressed="true">Kaikki</button>
-        <button type="button" data-filter="demot" aria-pressed="false">Avoimet demot</button>
-        <button type="button" data-filter="automaatio" aria-pressed="false">Tekoäly ja automaatio</button>
-        <button type="button" data-filter="palvelut" aria-pressed="false">Verkkopalvelut</button>
-        <button type="button" data-filter="tutkimus" aria-pressed="false">Tutkimus ja kokeilut</button>
-        <button type="button" data-filter="opetus" aria-pressed="false">Opetus ja julkaisut</button>
+    <section class="method wrap section-pad" id="tyoskentely" aria-labelledby="method-title">
+      <h2 id="method-title">Näin työskentelen</h2>
+      <div class="method-notes">
+        <section>
+          <h3>Vaihdan tarvittaessa kauluspaidan työvaatteisiin</h3>
+          <p>Ennen kuin ehdotan ratkaisua, haluan nähdä tavallisen työpäivän. Pyydän näyttämään, missä kohtaa pitää soittaa, kopioida tietoja tai kysyä neuvoa. Kun ratkaisua pääsee kokeilemaan, kysyn samoilta ihmisiltä, mikä helpottui ja mikä vielä hidastaa työtä.</p>
+        </section>
+        <section>
+          <h3>Pyydän tekoälyä haastamaan ideani</h3>
+          <p>Kuvaan Codexille tavoitteen, reunaehdot ja sen, mistä tunnistan hyvän tuloksen. Annan sen etsiä myös vaihtoehtoja, joita en itse keksinyt. Valitsen suunnan näytön perusteella ja tarkistan, että toteutus toimii silloin, kun arki poikkeaa suunnitelmasta.</p>
+        </section>
       </div>
-      <p class="result-count" id="result-count" role="status" hidden></p>
-      <ul class="project-index">
-        {{project-index}}
-      </ul>
     </section>
 
     <section class="about" id="tausta" aria-labelledby="about-title">
@@ -82,19 +81,18 @@
           <h2 id="about-title">Taustani</h2>
           <p class="lead">Olen insinööri, yhteisöpedagogi ja Aittajan perustajaosakas.</p>
           <p>Olen vetänyt teknistä myyntiä, opettanut prosessi- ja laboratorioalaa ja laatinut energiatodistuksia yli kymmenen vuotta. Opetus ja asiakastyö ovat opettaneet minua selittämään, miksi ratkaisu toimii ja mitä siitä pitää vielä selvittää.</p>
-          <p>Nykyisissä projekteissa määrittelen, mitä tehdään ja millä perusteella työ hyväksytään. Käytän Codexia toteutukseen ja testaukseen.</p>
         </div>
       </div>
     </section>
 
     <section class="contact" id="yhteys" aria-labelledby="contact-title">
       <div class="wrap section-pad contact-layout">
-        <h2 id="contact-title">Mitä haluaisit ratkaista?</h2>
+        <h2 id="contact-title">Ota yhteyttä</h2>
         <div>
-          <p>Kerro, mikä työssä vie nyt aikaa ja mitä haluaisit muuttaa. Rekrytoinnista voit kertoa, mihin rooliin etsit tekijää.</p>
+          <p>Kerro, mitä työtä haluat helpottaa tai millaista osaamista etsit tiimiisi.</p>
           <div class="actions">
-            <a class="button button-light" href="https://www.erkkakulmala.info/ota-yhteytta/#ek-contact-panel-text">Viestilomake (erkkakulmala.info)</a>
-            <a class="text-link" href="https://www.linkedin.com/in/erkkakulmala/">LinkedIn-profiilini</a>
+            <a class="button button-light" href="https://www.erkkakulmala.info/ota-yhteytta/#ek-contact-panel-text">Avaa viestilomake</a>
+            <a class="text-link" href="https://www.linkedin.com/in/erkkakulmala/">LinkedIn</a>
           </div>
         </div>
       </div>

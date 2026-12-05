@@ -1,5 +1,5 @@
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
-import { evidence, trace } from "./case-evidence.mjs";
+import { evidence } from "./case-evidence.mjs";
 import { projects } from "./projects.mjs";
 
 const source = new URL("./", import.meta.url);
@@ -9,22 +9,30 @@ const casePath = (id) => "tyo/" + id + "/";
 const projectById = new Map(projects.map((project) => [project.id, project]));
 
 const featured = [
-  ["reittivaraus", "Tuotannossa omassa asiakastyössä", "Asiakas näkee hinnan ja valitsee käyntiajan. Kalenteri suosittelee päivän ajoihin sopivia aikoja."],
-  ["oncefetched", "Julkinen demo", "Ajokuitin voi verrata OpenAI:n tallentamaan ajoon avaamatta aineistoa."],
-  ["humak", "Humakin julkaisema työnäyte", "Rakensin työpajapohjat, joita käytettiin muun muassa 12 henkilökunnan työpajassa."]
+  ["reittivaraus", "Tuotannossa", "Asiakas näkee hinnan ja voi verrata käyntiaikoja. Kalenteri avaa valmiiksi edullisimman vapaan päivän."],
+  ["wayless", "Kenttähavainnot ja testattu demo", "Olin kuljettajien mukana. Ensimmäiseksi ratkaisuksi nousivat verkkovaraus ja yhteinen kalenteri."],
+  ["sahkoennusteet", "Julkinen toteumavertailu", "Eri mallit huomiselle, viikolle ja kuukausille. Ennusteiden onnistuminen näkyy julkisessa vertailussa."]
 ];
 
 const related = {
-  reittivaraus: [["wayless", "WayLessin työnäyte ja demo"]],
-  wayless: [["reittivaraus", "Katso reittiä hyödyntävä ajanvaraus tuotannossa"]],
-  oncefetched: [["energiatodistusautomaatio", "Katso, miten laskennan luku sidotaan lähteeseen"]],
-  energiatodistusautomaatio: [["oncefetched", "Katso, miten tekoälyajon kuitti varmennetaan"]]
+  reittivaraus: [["wayless", "WayLessin kenttähavainnot"], ["energiatodistusautomaatio", "Energiatodistuksen lähteet ja laskenta"]],
+  wayless: [["reittivaraus", "Ajanvaraus tuotannossa omassa energiapalvelussani"]],
+  sahkoennusteet: [["oncefetched", "Tekoälyajon varmennus OnceFetchedissä"]],
+  oncefetched: [["energiatodistusautomaatio", "Energiatodistuksen lähteet ja laskenta"]],
+  energiatodistusautomaatio: [["reittivaraus", "Energiatodistuksen tilaus ja ajanvaraus"]]
 };
 
-const demoProjects = new Set(["energiatodistusautomaatio", "wayless", "sahkoennusteet", "oncefetched", "kyvyrek"]);
+const tryableProjects = new Set(["reittivaraus", "sahkoennusteet", "oncefetched", "kyvyrek"]);
+const archiveOrder = new Map([
+  "reittivaraus", "wayless", "sahkoennusteet", "oncefetched", "energiatodistusautomaatio", "humak", "kyvyrek", "vuorova"
+].map((id, index) => [id, index]));
+const archiveRank = ({ id }) => archiveOrder.get(id) ?? archiveOrder.size;
+const archiveProjects = [...projects].sort((a, b) => archiveRank(a) - archiveRank(b));
 
 const resultHeadings = {
-  reittivaraus: "Mitä tarkistettiin",
+  reittivaraus: "Mitä julkaistiin",
+  wayless: "Mitä valitsimme tehtäväksi ensin",
+  sahkoennusteet: "Mitä vertailussa havaittiin",
   puhepalvelu: "Mitä julkaisukoe osoitti",
   oncefetched: "Mitä tilauskokeessa tarkistettiin",
 
@@ -47,29 +55,29 @@ function render(template, values) {
 function featuredCard([id, status, description], index) {
   const { title } = projectById.get(id);
   const primary = index === 0;
+  const steps = primary ? `<ol class="feature-path" role="list" aria-label="Tilauspolku"><li>Kohde</li><li>Hinta ja vapaat ajat</li><li>Tilaus</li></ol>` : "";
   return `<article class="feature-card${primary ? " feature-card--lead" : ""}">
     <p class="label">${escape(status)}</p>
     <h3><a href="${casePath(id)}">${escape(title)}</a></h3>
     <p>${escape(description)}</p>
+    ${steps}
   </article>`;
 }
 
 function projectEntry({ id, title, summary, context, groups }) {
-  const filterGroups = demoProjects.has(id) ? [...groups, "demot"] : groups;
+  const filterGroups = tryableProjects.has(id) ? [...groups, "demot"] : groups;
   return `<li data-project-id="${id}" data-groups="${escape(filterGroups.join(" "))}">
-    <a href="${casePath(id)}" aria-labelledby="title-${id}" aria-describedby="context-${id}">
+    <a href="../${casePath(id)}?aihe=kaikki" aria-labelledby="title-${id}" aria-describedby="summary-${id} context-${id}">
       <span class="project-title" id="title-${id}">${escape(title)}</span>
-      <span>${escape(summary)}</span>
+      <span id="summary-${id}">${escape(summary)}</span>
       <span class="project-context" id="context-${id}">${escape(context)}</span>
     </a>
   </li>`;
 }
 
-function caseEvidence(id, links) {
-  if (id === "energiatodistusautomaatio") return trace;
-  const panel = evidence[id];
+function caseEvidence(panel, links) {
   if (!panel) return "";
-  return `<section class="case-evidence ${panel.className}" aria-labelledby="case-evidence-title">
+  return `<section class="case-evidence ${panel.className}" id="${panel.anchor ?? "naytto"}" aria-labelledby="case-evidence-title">
     <h2 id="case-evidence-title">${escape(panel.title)}</h2>
     ${panel.content}
     ${links}
@@ -92,24 +100,30 @@ const assets = [
   "portfolio.css", "portfolio.js", "erkka.webp", "favicon.png",
   "assets/instrument-serif.woff2", "assets/instrument-serif-italic.woff2",
   "assets/OFL-Instrument-Serif.txt", "assets/taitos.webp",
-  "assets/taitos-pieni.webp", "assets/lahdeketju.webp"
+  "assets/taitos-pieni.webp", "assets/energiaselvitys-esimerkki.pdf", "assets/energiaselvitys-tarkistus.pdf"
 ];
 
 if (projectById.size !== projects.length || projects.some(({ id }) => !/^[a-z0-9-]+$/.test(id))) {
   throw new Error("Project IDs must be unique URL slugs.");
 }
 
-const [homeTemplate, caseTemplate] = await Promise.all(
-  ["index.html", "templates/case.html"].map((file) => readFile(new URL(file, source), "utf8"))
+const [homeTemplate, caseTemplate, archiveTemplate] = await Promise.all(
+  ["index.html", "templates/case.html", "templates/archive.html"].map((file) => readFile(new URL(file, source), "utf8"))
 );
 
 await mkdir(new URL("assets/", dist), { recursive: true });
 await Promise.all(assets.map((file) => copyFile(new URL(file, source), new URL(file, dist))));
 
+const archiveFolder = new URL("tyot/", dist);
+await mkdir(archiveFolder, { recursive: true });
 await writeFile(new URL("index.html", dist), render(homeTemplate, {
   "site-url": siteUrl,
   featured: featured.map(featuredCard).join("\n"),
-  "project-index": projects.map(projectEntry).join("\n")
+  "case-ids": projects.map(({ id }) => id).join(" ")
+}));
+await writeFile(new URL("index.html", archiveFolder), render(archiveTemplate, {
+  "site-url": siteUrl,
+  "project-index": archiveProjects.map(projectEntry).join("\n")
 }));
 
 await Promise.all(projects.map(async ({ id, title, summary, context, result, role, problem, links }) => {
@@ -117,7 +131,6 @@ await Promise.all(projects.map(async ({ id, title, summary, context, result, rol
   await mkdir(folder, { recursive: true });
   const panel = evidence[id];
   const external = caseLinks(links);
-  const proofLinks = panel?.sourceCase ? caseLinks(projectById.get(panel.sourceCase).links) : external;
   await writeFile(new URL("index.html", folder), render(caseTemplate, {
     "site-url": siteUrl,
     canonical: siteUrl + casePath(id),
@@ -127,14 +140,15 @@ await Promise.all(projects.map(async ({ id, title, summary, context, result, rol
     result: escape(result),
     role: escape(role),
     problem: escape(problem),
-    "case-links": panel && !panel.sourceCase ? "" : external,
-    "case-evidence": caseEvidence(id, proofLinks),
+    "case-links": panel ? "" : external,
+    "case-evidence": caseEvidence(panel, panel?.linkAtTop ? "" : external),
+    "case-jump": panel?.jump ? `<div class="case-actions"><a class="text-link" href="#${panel.anchor ?? "naytto"}">${escape(panel.jump)}</a>${panel.linkAtTop ? external : ""}</div>` : "",
     "result-heading": escape(resultHeadings[id] ?? "Mitä saatiin aikaan"),
     related: relatedCases(id)
   }));
 }));
 
-const sitemap = [siteUrl, ...projects.map(({ id }) => siteUrl + casePath(id))]
+const sitemap = [siteUrl, siteUrl + "tyot/", ...projects.map(({ id }) => siteUrl + casePath(id))]
   .map((url) => `  <url><loc>${url}</loc></url>`).join("\n");
 await writeFile(new URL("sitemap.xml", dist), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
