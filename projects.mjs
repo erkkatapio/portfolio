@@ -3,7 +3,7 @@
 export const projects = [
   {
     id: "energiatodistusautomaatio", title: "Piirustuksesta laskennan lähtötiedoksi",
-    context: "Etod · käytössä omassa asiakastyössä", groups: ["automaatio"],
+    context: "Energiatodistus · käytössä omassa asiakastyössä", groups: ["automaatio"],
     summary: "Rakennuksen mitat ja rakennetiedot kulkevat piirustuksesta laskentaan lähdeviitteineen.",
     problem: "Energiatodistus perustuu useaan asiakirjaan, kohdehavaintoihin ja tarvittaessa perusteltuihin oletuksiin. Jokaisen laskennassa käytetyn arvon alkuperä pitää pystyä selvittämään.",
     role: "Määrittelin, mitä tietoja piirustuksista poimitaan ja milloin arvo vaatii tarkistuksen. Teen kohdekäynnin, tarkistan laskennan ja vastaan valmiista todistuksesta.",
@@ -16,16 +16,16 @@ export const projects = [
     summary: "Puheagentti hakee vastauksia yrityksen hyväksymästä tietopankista.",
     problem: "Puhelinpalvelun pitää ymmärtää asia keskustelusta ja vastata yrityksen omilla tiedoilla.",
     role: "Olen Aittajan perustajaosakas. Määrittelin palvelun käyttötapauksia ja kuvasin, mitä palveluun kuuluu. Varmistin ääniyhteyden koesoitolla.",
-    result: "Tiimin julkaisemassa palvelussa puhekanava ja tietopankkia käyttävä tausta-agentti toimivat yhdessä. Julkaisukokeessa selainpuhelu vaihtoi kieltä soittajan vahvistuksen jälkeen. Puhelun käynnistäminen vaatii demotunnuksen ja salasanan.",
-    links: [["Avaa puhelindemon aloitussivu", "https://aittaja.fi/puhelindemo"]]
+    result: "Tiimin julkaisemassa palvelussa puhekanava ja tietopankkia käyttävä tausta-agentti toimivat yhdessä. Julkaisukokeessa selainpuhelu vaihtoi kieltä soittajan vahvistuksen jälkeen. Demon kokeiluun tarvitaan tunnus ja salasana.",
+    links: [["Puhelindemon aloitussivu", "https://aittaja.fi/puhelindemo"]]
   },
   {
     id: "wayless", title: "WayLess",
     context: "Aittaja · julkinen demo", groups: ["palvelut", "tutkimus"],
     summary: "Ajanvaraus näyttää, miten asiakkaan valitsema käyntiaika sijoittuu päivän ajoreitille.",
-    problem: "Tavallinen ajanvaraus näkee vapaan ajan kalenterissa. Liikkuvan työn kannalta ratkaisee myös, missä päivän muut käynnit ovat.",
-    role: "Vastaan tiimissä WayLessin tuotekortista ja kehityssuunnasta. Olen ollut rajaamassa ajanvalinnan käyttötapausta liikkuvaan palvelutyöhön.",
-    result: "Julkisessa demossa voi kokeilla ajan valintaa ja sen sijoittumista reitille. Reittiä hyödyntävä oma energiapalveluni antaa samasta ongelmasta erillisen tuotantonäytön.",
+    problem: "Liikkuvassa työssä vapaan ajan lisäksi pitää huomioida, missä päivän muut käynnit ovat.",
+    role: "Vastaan tiimissä WayLessin tuotekuvauksesta ja kehityssuunnasta. Olen rajannut tiimin kanssa, miten liikkuvaa työtä tekevä yritys tarjoaa käyntiaikoja.",
+    result: "Valitse demossa perjantai klo 9–11. Uusi varaus näkyy silloin perjantain ajolistalla. Omassa energiapalvelussani samaa ajanvarauksen periaatetta käytetään asiakastyössä.",
     links: [["Kokeile WayLessin demoa", "https://www.wayless.cc/#demo"]]
   },
   {
@@ -43,7 +43,7 @@ export const projects = [
     summary: "Ajastettu hintaennuste osallistuu kilpailuun, jossa ennusteita verrataan toteutuneisiin varttihintoihin.",
     problem: "Mallien vertaaminen vaatii yhteisen määräajan, samat kohdejaksot ja tiedon siitä, mitä ennustettiin ennen toteumaa.",
     role: "Määrittelin Vaerivon toistuvan ennusteajon ja toteumaseurannan tavoitteen. Hyväksyin ennusteiden toimittamisen Sähköennustajiin.",
-    result: "Malliversion käyttöönotossa varmistettiin ennusteiden vastaanottokuitit ja julkaistujen arvojen luenta palvelusta. Kilpailussa osallistuja voi salata ennusteensa omalla laitteellaan. Se avautuu ennustetun jakson päätyttyä.",
+    result: "Varmistimme käyttöönotossa, että palvelu kuittaa ennusteen vastaanotetuksi ja julkaistut arvot voi lukea vertailusta. Ennustaja voi salata arvot omalla laitteellaan. Vertailu avaa ne ennustejakson päätyttyä.",
     links: [["Sähköennustajien toteumat ja ennusteet", "https://aittaja.fi/sahkoennustajat"]]
   },
   {
@@ -61,17 +61,17 @@ export const projects = [
     summary: "Aineiston ostaja voi tarkistaa jo etukäteen, millä ohjeilla tekoälyajo tehtiin.",
     problem: "Valmiista aineistosta voi olla vaikea arvioida, mistä tulos on peräisin ja mitä tiedostoa ostaja lopulta saa.",
     role: "Kehitin tuoteidean ja rajasin, mitä tietoja ajosta ja toimituksesta ostajan pitää voida tarkistaa.",
-    result: "Julkinen esimerkkiajo näyttää käytetyt ohjeet ja ajon kuitin. Koeympäristössä tarkistettiin lisenssi, testitilaus ja toimitustiedosto.",
-    links: [["Avaa aineiston esimerkkiajo", "https://oncefetched-demo.erkkatapio.workers.dev/aineistot/finland-h-municipalities"]]
+    result: "Erillisessä koeympäristössä tarkistettiin lisenssi, testitilaus ja toimitustiedosto.",
+    links: [["Avaa demo ja tarkista ajokuitti", "https://oncefetched-demo.erkkatapio.workers.dev/aineistot/finland-h-municipalities"]]
   },
   {
     id: "kyvyrek", title: "Kyvyrek",
-    context: "Rekrytoinnin työnäytteet · koelaboratorio", groups: ["palvelut", "tutkimus"],
-    summary: "Selaimessa kokeiltavia tehtäviä, joilla hakija voi harjoitella työnäytteen antamista.",
+    context: "Rekrytoinnin työnäytteet · avoin esimerkki ja suojattu koe", groups: ["palvelut", "tutkimus"],
+    summary: "Selaimessa kokeiltava työtilanne näyttää, miten hakijan vastaus ja arviointiperusteet liittyvät toisiinsa.",
     problem: "Pelkkä hakemus kertoo rajallisesti siitä, miten hakija tarttuu käytännön tehtävään. Tehtävänanto ja arviointi pitää pystyä kokeilemaan.",
     role: "Ohjasin oman työnäytepalvelun kehitystä ja määrittelin, miten harjoittelu ja tehtävän suorittaminen etenevät selaimessa.",
-    result: "Suojatussa laboratoriossa julkaistiin 15 tehtävää ja testattiin harjoittelu, pistekierrokset ja tuloksen tallennus. Tehtävien ennustearvo työssä suoriutumiselle on avoin tutkimuskysymys.",
-    links: [["Kyvyrekin julkinen sivu", "https://kyvyrek.erkkakulmala.info/"]]
+    result: "Suojatussa testissä oli 15 tehtävää. Testasimme harjoittelun, pisteytyksen ja tulosten tallentamisen. Tehtävien ennustearvo työssä suoriutumiselle on avoin tutkimuskysymys.",
+    links: [["Vertaa vastauksia ja pisteytystä", "https://kyvyrek.erkkakulmala.info/esimerkki#vertailu"], ["Kokeile harjoitustehtäviä", "https://kyvyrek.erkkakulmala.info/demo"]]
   },
   {
     id: "energiatodistajat", title: "Energiatodistajat.fi",
@@ -111,7 +111,7 @@ export const projects = [
     context: "Yhteinen asiakirjapalvelu · prototyyppi", groups: ["automaatio", "palvelut"],
     summary: "Lomake tarkistaa vaaditut tiedot, ja generaattori tuottaa asiakirjan sääntöjen perusteella.",
     problem: "Viranomais- tai rekisteriasiaa varten tarvittavan asiakirjan rakenne ja pakolliset tiedot vaihtelevat.",
-    role: "Kehitimme prototyyppiä yhdessä tekoälyagenttien avulla. Työnäytteessä näkyy, miten lomake ja asiakirjan muodostaminen kytketään toisiinsa.",
+    role: "Kehitin tiimin kanssa prototyyppiä, jossa lomakkeeseen annetut tiedot siirtyvät asiakirjaan. Hyödynsimme toteutuksessa tekoälyagentteja.",
     result: "Paikallinen prototyyppi muodostaa täytetyistä tiedoista asiakirjan myös PDF-muodossa. Lomakkeelle ja generaattorille kohdistetut 12 testiä läpäisivät tarkistuksen."
   },
   {
@@ -137,8 +137,8 @@ export const projects = [
     summary: "Rakensin Mural-työtiloja ja työpajapohjia opetussuunnitelmauudistukseen.",
     problem: "Opetussuunnitelmaa uudistettaessa lähtötilanne ja työpajoissa kertyvät havainnot piti saada yhteisesti käsiteltävään muotoon.",
     role: "Kartoitin lähtötilannetta ja tein verkkotyöpajojen työtilat ja pohjat osana ammatillista harjoittelua.",
-    result: "Humakin julkaisun mukaan Muralissa järjestettiin 12 henkilökunnan työpajaa sekä työpajoja opiskelijoille ja työelämän edustajille. Julkaisu kuvaa toteutuksen ja roolini siinä.",
-    links: [["Humakin julkaisu, s. 137", "https://www.humak.fi/wp-content/uploads/2026/02/Timonen-Dookie-Kurkistuksia-verkko-opetuksen-ja-opetusteknologian-mahdollisuuksiin-2021.pdf#page=137"]]
+    result: "Pohjia käytettiin henkilökunnan, opiskelijoiden ja työelämän edustajien työpajoissa. Humakin artikkeli kuvaa myös, miten osallistujat perehdytettiin työkaluun ennen työpajaa.",
+    links: [["Katso työpajapohja Humakin julkaisusta (PDF, s. 138)", "https://www.humak.fi/wp-content/uploads/2026/02/Timonen-Dookie-Kurkistuksia-verkko-opetuksen-ja-opetusteknologian-mahdollisuuksiin-2021.pdf#page=138"]]
   },
   {
     id: "energiakirjoitukset", title: "Energiatodistusten käytännön oppaat",

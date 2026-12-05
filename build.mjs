@@ -1,4 +1,5 @@
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { evidence, trace } from "./case-evidence.mjs";
 import { projects } from "./projects.mjs";
 
 const source = new URL("./", import.meta.url);
@@ -8,10 +9,29 @@ const casePath = (id) => "tyo/" + id + "/";
 const projectById = new Map(projects.map((project) => [project.id, project]));
 
 const featured = [
-  ["energiatodistusautomaatio", "Käytössä omassa asiakastyössä", "Poimin laskennan lähtötietoja rakennuspiirustuksista niin, että arvon voi jäljittää lähteeseen ja kaavaan."],
-  ["puhepalvelu", "Aittaja · julkaistu palvelu", "Suunnittelimme puheagentin, joka hakee vastaukset yrityksen tietopankista. Julkaisukokeessa puhelu vaihtoi kieltä soittajan vahvistuksesta."],
-  ["humak", "Humak · julkaistu kuvaus", "Rakensin työtiloja ja työpajapohjia, joita käytettiin muun muassa 12 henkilökunnan työpajassa."]
+  ["reittivaraus", "Tuotannossa omassa asiakastyössä", "Asiakas näkee hinnan ja valitsee käyntiajan. Kalenteri suosittelee päivän ajoihin sopivia aikoja."],
+  ["oncefetched", "Julkinen demo", "Ajokuitin voi verrata OpenAI:n tallentamaan ajoon avaamatta aineistoa."],
+  ["humak", "Humakin julkaisema työnäyte", "Rakensin työpajapohjat, joita käytettiin muun muassa 12 henkilökunnan työpajassa."]
 ];
+
+const related = {
+  reittivaraus: [["wayless", "WayLessin työnäyte ja demo"]],
+  wayless: [["reittivaraus", "Katso reittiä hyödyntävä ajanvaraus tuotannossa"]],
+  oncefetched: [["energiatodistusautomaatio", "Katso, miten laskennan luku sidotaan lähteeseen"]],
+  energiatodistusautomaatio: [["oncefetched", "Katso, miten tekoälyajon kuitti varmennetaan"]]
+};
+
+const demoProjects = new Set(["energiatodistusautomaatio", "wayless", "sahkoennusteet", "oncefetched", "kyvyrek"]);
+
+const resultHeadings = {
+  reittivaraus: "Mitä tarkistettiin",
+  puhepalvelu: "Mitä julkaisukoe osoitti",
+  oncefetched: "Mitä tilauskokeessa tarkistettiin",
+
+  vuorova: "Mitä pilvitestissä saatiin aikaan",
+  kyvyrek: "Mitä suojatussa kokeessa testattiin",
+  asiakirjakone: "Mitä prototyyppi tekee"
+};
 
 const escape = (text) => text.replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -27,19 +47,16 @@ function render(template, values) {
 function featuredCard([id, status, description], index) {
   const { title } = projectById.get(id);
   const primary = index === 0;
-  const illustration = primary
-    ? '<img class="feature-image" src="assets/lahdeketju.webp" width="800" height="600" alt="" loading="lazy">' : "";
   return `<article class="feature-card${primary ? " feature-card--lead" : ""}">
-    ${illustration}
     <p class="label">${escape(status)}</p>
-    <h3>${escape(title)}</h3>
+    <h3><a href="${casePath(id)}">${escape(title)}</a></h3>
     <p>${escape(description)}</p>
-    <a class="text-link" href="${casePath(id)}" aria-label="Lue työnäyte – ${escape(title)}">Lue työnäyte</a>
   </article>`;
 }
 
 function projectEntry({ id, title, summary, context, groups }) {
-  return `<li data-project-id="${id}" data-groups="${escape(groups.join(" "))}">
+  const filterGroups = demoProjects.has(id) ? [...groups, "demot"] : groups;
+  return `<li data-project-id="${id}" data-groups="${escape(filterGroups.join(" "))}">
     <a href="${casePath(id)}" aria-labelledby="title-${id}" aria-describedby="context-${id}">
       <span class="project-title" id="title-${id}">${escape(title)}</span>
       <span>${escape(summary)}</span>
@@ -48,13 +65,28 @@ function projectEntry({ id, title, summary, context, groups }) {
   </li>`;
 }
 
-const caseAsides = {
-  energiatodistusautomaatio: `<aside class="case-aside">
-    <h2>Kokeile tarkistusta</h2>
-    <p>Vaihda ikkunataulukon mittaa ja katso, milloin esimerkin laskenta jää odottamaan ihmistä.</p>
-    <a class="text-link" href="../../#tyotapa">Kokeile kahdella eri mitalla</a>
-  </aside>`
-};
+function caseEvidence(id, links) {
+  if (id === "energiatodistusautomaatio") return trace;
+  const panel = evidence[id];
+  if (!panel) return "";
+  return `<section class="case-evidence ${panel.className}" aria-labelledby="case-evidence-title">
+    <h2 id="case-evidence-title">${escape(panel.title)}</h2>
+    ${panel.content}
+    ${links}
+  </section>`;
+}
+
+function caseLinks(links = []) {
+  if (!links.length) return "";
+  const anchors = links.map(([label, url]) => `<a class="text-link" href="${escape(url)}">${escape(label)}</a>`);
+  return `<div class="case-links">${anchors.join("\n")}</div>`;
+}
+
+function relatedCases(id) {
+  if (!related[id]) return "";
+  const links = related[id].map(([target, label]) => `<a class="text-link" href="../../${casePath(target)}" data-case-link>${escape(label)}</a>`);
+  return `<aside class="related-cases" aria-label="Samasta aiheesta">${links.join("\n")}</aside>`;
+}
 
 const assets = [
   "portfolio.css", "portfolio.js", "erkka.webp", "favicon.png",
@@ -83,7 +115,9 @@ await writeFile(new URL("index.html", dist), render(homeTemplate, {
 await Promise.all(projects.map(async ({ id, title, summary, context, result, role, problem, links }) => {
   const folder = new URL(casePath(id), dist);
   await mkdir(folder, { recursive: true });
-  const externalLinks = (links ?? []).map(([label, url]) => `<a class="text-link" href="${escape(url)}">${escape(label)}</a>`);
+  const panel = evidence[id];
+  const external = caseLinks(links);
+  const proofLinks = panel?.sourceCase ? caseLinks(projectById.get(panel.sourceCase).links) : external;
   await writeFile(new URL("index.html", folder), render(caseTemplate, {
     "site-url": siteUrl,
     canonical: siteUrl + casePath(id),
@@ -93,8 +127,10 @@ await Promise.all(projects.map(async ({ id, title, summary, context, result, rol
     result: escape(result),
     role: escape(role),
     problem: escape(problem),
-    "case-links": externalLinks.length ? `<div class="case-links">${externalLinks.join("\n")}</div>` : "",
-    "case-aside": caseAsides[id] ?? ""
+    "case-links": panel && !panel.sourceCase ? "" : external,
+    "case-evidence": caseEvidence(id, proofLinks),
+    "result-heading": escape(resultHeadings[id] ?? "Mitä saatiin aikaan"),
+    related: relatedCases(id)
   }));
 }));
 

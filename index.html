@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fi_FI">
   <meta property="og:title" content="Erkka Kulmala – tekoäly- ja tietotekniikkakonsultti">
-  <meta property="og:description" content="Miten monimutkaisesta työstä tehdään toimiva, testattava palvelu? Katso Erkka Kulmalan työnäytteet.">
+  <meta property="og:description" content="Työnäytteitä ajanvarauksesta, tekoälyajon varmennuksesta ja työpajojen suunnittelusta.">
   <meta property="og:url" content="{{site-url}}">
   <meta property="og:image" content="{{site-url}}erkka.webp">
   <meta property="og:image:alt" content="Erkka Kulmala">
@@ -34,11 +34,11 @@
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="label">Tekoäly- ja tietotekniikkakonsultti</p>
-        <h1 id="hero-title">Vaikeasta ideasta <em>toimiva työnkulku.</em></h1>
-        <p class="lead">Autan tiimejä löytämään, missä tekoälystä on hyötyä ja mitä työssä kannattaa muuttaa. Suunnittelen työnkulun, määrittelen tarkistukset ja kokeilen käytännössä, mikä toimii.</p>
+        <h1 id="hero-title">Tekoälyä, jonka <em>jäljen voi tarkistaa.</em></h1>
+        <p class="lead">Autan tiimejä suunnittelemaan ja testaamaan uusia työnkulkuja. Määrittelen, mitä automaatio hoitaa, mitä ihmisen pitää tarkistaa ja mistä nähdään, toimiiko ratkaisu.</p>
         <div class="actions">
           <a class="button button-dark" href="#tyonaytteet">Katso valitut työt</a>
-          <a class="text-link" href="#tyotapa">Kokeile työtapaani</a>
+          <a class="text-link" id="tyotapa" href="tyo/energiatodistusautomaatio/#tyotapa">Tarkista ikkunamitta</a>
         </div>
       </div>
       <img class="hero-art" src="assets/taitos.webp" srcset="assets/taitos-pieni.webp 540w, assets/taitos.webp 960w" sizes="(max-width: 760px) calc(100vw - 2.5rem), 42vw" alt="" width="960" height="1200" fetchpriority="high">
@@ -48,39 +48,12 @@
       <div class="wrap section-pad">
         <header class="section-heading">
           <h2 id="work-title">Valitut työt</h2>
-          <a class="text-link" href="#tyoarkisto">Kaikki työnäytteet</a>
+          <a class="text-link" href="./#tyoarkisto">Kaikki työnäytteet</a>
         </header>
         <div class="featured">
           {{featured}}
         </div>
-      </div>
-    </section>
-
-    <section class="method" id="tyotapa" aria-labelledby="method-title">
-      <div class="wrap section-pad method-layout">
-        <div>
-          <h2 id="method-title">Milloin työnkulun pitää pysähtyä?</h2>
-          <p>Energiatodistuksessa jokaisen laskenta-arvon alkuperä pitää pystyä selvittämään. Vertaa pohjapiirroksen ja ikkunataulukon leveyttä. Mitä tapahtuu, kun ne eroavat?</p>
-          <p class="fine-print">Esimerkissä käytetään kuvitteellisia mittoja.</p>
-        </div>
-        <div class="trace">
-          <div class="trace-controls" role="group" aria-label="Valitse tarkistettava tilanne" hidden>
-            <button type="button" aria-pressed="true" data-scenario="same">Mitat täsmäävät</button>
-            <button type="button" aria-pressed="false" data-scenario="different">Mitat eroavat</button>
-          </div>
-          <div class="trace-data">
-            <dl class="trace-sources">
-              <div><dt>Pohjapiirros</dt><dd>1 200 × 1 500 mm</dd></div>
-              <div><dt>Ikkunataulukko</dt><dd id="trace-width">1 200 mm leveä</dd></div>
-            </dl>
-            <div class="trace-result" id="trace-result" aria-live="polite" aria-atomic="true">
-              <strong id="trace-decision">Ehdotus laskentaan</strong>
-              <span id="trace-detail">1,20 m × 1,50 m = 1,80 m². Lähteet ja kaava säilyvät arvon mukana.</span>
-            </div>
-          </div>
-          <noscript><p>Jos taulukossa leveys onkin 1 300 mm, arvo jää odottamaan ihmisen tarkistusta.</p></noscript>
-          <a class="text-link" href="tyo/energiatodistusautomaatio/">Lue työnäyte energiatodistuksista</a>
-        </div>
+        <p class="demo-link" hidden><a class="text-link" href="?aihe=demot#tyoarkisto">Katso kaikki avoimet demot</a></p>
       </div>
     </section>
 
@@ -90,12 +63,13 @@
       </header>
       <div class="filters" role="group" aria-label="Suodata työnäytteitä" hidden>
         <button type="button" data-filter="kaikki" aria-pressed="true">Kaikki</button>
+        <button type="button" data-filter="demot" aria-pressed="false">Avoimet demot</button>
         <button type="button" data-filter="automaatio" aria-pressed="false">Tekoäly ja automaatio</button>
         <button type="button" data-filter="palvelut" aria-pressed="false">Verkkopalvelut</button>
         <button type="button" data-filter="tutkimus" aria-pressed="false">Tutkimus ja kokeilut</button>
         <button type="button" data-filter="opetus" aria-pressed="false">Opetus ja julkaisut</button>
       </div>
-      <p class="visually-hidden" id="result-count" role="status"></p>
+      <p class="result-count" id="result-count" role="status" hidden></p>
       <ul class="project-index">
         {{project-index}}
       </ul>
@@ -117,10 +91,10 @@
       <div class="wrap section-pad contact-layout">
         <h2 id="contact-title">Mitä haluaisit ratkaista?</h2>
         <div>
-          <p>Kerro työstä, jota haluat sujuvoittaa, tai roolista, johon etsit tekijää.</p>
+          <p>Kerro, mikä työssä vie nyt aikaa ja mitä haluaisit muuttaa. Rekrytoinnista voit kertoa, mihin rooliin etsit tekijää.</p>
           <div class="actions">
-            <a class="button button-light" href="https://www.erkkakulmala.info/ota-yhteytta/">Yhteydenottolomake</a>
-            <a class="text-link" href="https://fi.linkedin.com/in/erkkakulmala">LinkedIn</a>
+            <a class="button button-light" href="https://www.erkkakulmala.info/ota-yhteytta/#ek-contact-panel-text">Viestilomake (erkkakulmala.info)</a>
+            <a class="text-link" href="https://www.linkedin.com/in/erkkakulmala/">LinkedIn-profiilini</a>
           </div>
         </div>
       </div>

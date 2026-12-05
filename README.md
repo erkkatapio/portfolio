@@ -2,7 +2,7 @@
 
 [Tekoäly- ja tietotekniikkakonsultin portfolio](https://erkka-kulmala-portfolio.quick-gnat-2939.chatgpt.site)
 
-Työnäytteet ovat tiedostossa `projects.mjs`. Etusivun ja työnäytesivujen HTML muodostetaan samalla aineistolla, joten työnäytteet voi lukea myös ilman JavaScriptiä.
+Työnäytteiden perustiedot ovat tiedostossa `projects.mjs`. Esimerkit ja päivätty näyttö ovat tiedostossa `case-evidence.mjs`. Etusivun ja työnäytesivujen HTML muodostetaan samalla aineistolla, joten työnäytteet voi lukea myös ilman JavaScriptiä.
 
 ```sh
 node build.mjs
